@@ -1,27 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import LazyVideo from "./LazyVideo";
 import { site } from "@/data/content";
-
-function MissionClock() {
-  const [met, setMet] = useState("");
-  useEffect(() => {
-    const epoch = new Date(site.missionStart).getTime();
-    const tick = () => {
-      const s = Math.floor((Date.now() - epoch) / 1000);
-      const d = Math.floor(s / 86400);
-      const h = String(Math.floor((s % 86400) / 3600)).padStart(2, "0");
-      const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
-      const sec = String(s % 60).padStart(2, "0");
-      setMet(`T+${d}d ${h}:${m}:${sec}`);
-    };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
-  return <span suppressHydrationWarning>{met}</span>;
-}
 
 /* Brand glyphs (Simple Icons paths) — inline SVG so they tint with the theme */
 const ICONS: Record<string, string> = {
@@ -129,9 +109,6 @@ export default function Docking() {
         <footer className="hairline-t mt-20 flex flex-col items-start justify-between gap-3 py-8 md:flex-row md:items-center">
           <p className="mono-label text-[var(--lunar)]/60">
             TRANSMITTING FROM SURAT, INDIA — {site.coordinates} · © {new Date().getFullYear()} SAGAR SHAH
-          </p>
-          <p className="mono-label text-[var(--kapton)]/80">
-            MISSION ELAPSED TIME <MissionClock />
           </p>
         </footer>
       </div>

@@ -10,23 +10,38 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  // Update when the production domain is registered
-  metadataBase: new URL("https://sagarshah.dev"),
+  metadataBase: new URL("https://sagarwho.in"),
   title: "Sagar Shah — Aerospace Engineer & Software Architect | OS, CI/CD, AI",
   description:
-    "From rocket nozzles to release pipelines: aerospace engineer building operating systems, CI/CD infrastructure, fullstack products and AI for businesses. Founder of Cosmic-OS, Senior Android Build & Release Engineer at Logitech, 10+ tech talks.",
+    "Aerospace engineer building operating systems, CI/CD infrastructure, fullstack products and AI for businesses. Founder of Cosmic-OS, Senior Android Build & Release Engineer at Logitech, 10+ tech talks.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Sagar Shah — Aerospace Engineer & Software Architect",
     description:
-      "From rocket nozzles to release pipelines. OS development, CI/CD infrastructure, fullstack & AI for businesses.",
-    images: ["/media/og.jpg"],
+      "Release pipelines, OS development, CI/CD infrastructure, fullstack & AI for businesses.",
+    url: "/",
+    siteName: "Sagar Shah",
+    locale: "en_US",
+    images: [{ url: "/media/og.jpg", width: 1200, height: 630, alt: "Sagar Shah — Aerospace Engineer & Software Architect" }],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Sagar Shah — Aerospace Engineer & Software Architect",
-    description: "From rocket nozzles to release pipelines.",
+    description: "Release pipelines, OS development, CI/CD infrastructure, fullstack & AI for businesses.",
     images: ["/media/og.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
@@ -38,11 +53,17 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Sagar Shah",
+  url: "https://sagarwho.in",
   jobTitle: "Senior Android Build and Release Engineer",
   worksFor: { "@type": "Organization", name: "Logitech" },
   address: { "@type": "PostalAddress", addressLocality: "Surat", addressCountry: "IN" },
   email: "mailto:sagarshah2326@gmail.com",
-  sameAs: ["https://www.linkedin.com/in/sagarshah1729", "https://www.instagram.com/sagar_1729"],
+  sameAs: [
+    "https://www.linkedin.com/in/sagarshah1729",
+    "https://www.instagram.com/sagar_1729",
+    "https://github.com/sagarshah1729",
+    "https://t.me/sagarshah1729",
+  ],
   knowsAbout: [
     "Aerospace Engineering",
     "Android Open Source Project (AOSP)",

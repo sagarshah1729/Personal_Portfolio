@@ -11,7 +11,6 @@ export const site = {
   resumeUrl: "", // paste the resume URL here — the header button uses it
   location: "Surat, India",
   coordinates: "21.17°N, 72.83°E",
-  missionStart: "2016-07-01T00:00:00Z", // Cosmic-OS founding — mission clock epoch
 };
 
 export type Waypoint = {
