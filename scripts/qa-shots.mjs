@@ -1,42 +1,38 @@
+// Scrolls the running site and saves viewport screenshots for desktop and mobile.
+// Usage: node scripts/qa-shots.mjs [outDir] [baseUrl]   (set CHROME_PATH to use another Chrome build)
 import { chromium } from "playwright";
+import { mkdirSync } from "node:fs";
+import path from "node:path";
 
-const BASE = "http://localhost:3000";
+const outDir = process.argv[2] ?? "/tmp/siteqa";
+const base = process.argv[3] ?? "http://localhost:3000";
+mkdirSync(outDir, { recursive: true });
+
 const browser = await chromium.launch({
-  executablePath: "/home/sagar/.cache/ms-playwright/chromium-1217/chrome-linux64/chrome",
+  args: ["--font-render-hinting=none"],
+  ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
 });
 
-async function pass(name, contextOpts, viewport, stops) {
-  const ctx = await browser.newContext({ viewport, ...contextOpts });
+async function pass(name, viewport, extra = {}) {
+  const ctx = await browser.newContext({ viewport, ...extra });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => console.log(`[${name} pageerror]`, String(e).slice(0, 300)));
-  await page.goto(BASE, { waitUntil: "networkidle" });
-  await page.evaluate(() => sessionStorage.setItem("launched", "1"));
-  await page.waitForTimeout(2800);
-  for (const s of stops) {
-    await page.evaluate((frac) => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      window.scrollTo({ top: max * frac, behavior: "instant" });
-    }, s);
-    await page.waitForTimeout(1500);
-    await page.screenshot({ path: `/tmp/siteqa/${name}-${String(Math.round(s * 100)).padStart(3, "0")}.png` });
+  page.on("console", (m) => m.type() === "error" && console.log(`[${name} console]`, m.text().slice(0, 300)));
+  await page.goto(base, { waitUntil: "networkidle" });
+  await page.waitForTimeout(1800);
+  const total = await page.evaluate(() => document.documentElement.scrollHeight);
+  const step = Math.round(viewport.height * 0.9);
+  let i = 0;
+  for (let y = 0; y < total; y += step) {
+    await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
+    await page.waitForTimeout(1300);
+    await page.screenshot({ path: path.join(outDir, `${name}-${String(i++).padStart(2, "0")}.png`) });
   }
-  // Video state report
-  const vids = await page.evaluate(() =>
-    [...document.querySelectorAll("video")].map((v) => ({
-      src: v.src.split("/").pop(),
-      t: Math.round(v.currentTime * 10) / 10,
-      paused: v.paused,
-      ready: v.readyState,
-    }))
-  );
-  console.log(name, JSON.stringify(vids));
+  const overflowX = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  console.log(name, { shots: i, pageHeight: total, horizontalOverflow: overflowX });
   await ctx.close();
 }
 
-const desktopStops = [0, 0.08, 0.13, 0.18, 0.25, 0.32, 0.4, 0.48, 0.56, 0.66, 0.76, 0.86, 0.95, 1];
-await pass("d", {}, { width: 1440, height: 900 }, desktopStops);
-await pass("rm", { reducedMotion: "reduce" }, { width: 1440, height: 900 }, [0, 0.25, 0.5, 0.75, 1]);
-await pass("m", {}, { width: 390, height: 844 }, [0, 0.25, 0.5, 0.75, 1]);
-
+await pass("desktop", { width: 1440, height: 900 });
+await pass("mobile", { width: 390, height: 844 }, { deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 await browser.close();
-console.log("shots done");

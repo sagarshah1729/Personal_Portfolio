@@ -1,273 +1,283 @@
+// Single source of truth for the site copy. Kept in step with the 2026 resume.
+
 export const site = {
   name: "Sagar Shah",
-  tagline: "Aerospace engineer. Software architect. I build the systems that ship.",
-  subline: "OS DEVELOPMENT // CI-CD INFRASTRUCTURE // FULLSTACK // AI",
+  role: "Android Build and Release Engineer",
+  company: "Logitech",
+  niche: ["AOSP", "DevOps (CI/CD)", "AI"],
+  headline: ["I build the systems", "that ship Android."],
+  intro:
+    "AOSP build systems, CI/CD infrastructure and AI tooling, owned end to end: from code drop to customer release.",
   email: "sagarshah2326@gmail.com",
   linkedin: "https://www.linkedin.com/in/sagarshah1729",
-  instagram: "https://www.instagram.com/sagar_1729",
   github: "https://github.com/sagarshah1729",
+  instagram: "https://www.instagram.com/sagar_1729",
   telegram: "https://t.me/sagarshah1729",
-  telegramHandle: "@sagarshah1729",
-  resumeUrl: "", // paste the resume URL here — the header button uses it
+  resumeUrl: "/Sagar_Shah_Resume_2026.pdf",
   location: "Surat, India",
-  coordinates: "21.17°N, 72.83°E",
 };
 
-export type Waypoint = {
-  year: string;
-  phase: string;
-  title: string;
-  body: string;
-  location?: string;
-  logos?: { src: string; alt: string }[];
-  image?: { src: string; alt: string };
-};
-
-export const waypoints: Waypoint[] = [
-  {
-    year: "2016",
-    phase: "IGNITION",
-    title: "Cosmic-OS, founded at 16",
-    body: "A space-themed custom Android operating system, built and shipped to a community of flashers and tinkerers while still in school. The project that set the trajectory: space and software, together from day one.",
-    location: "Surat",
-    logos: [{ src: "/media/logo-cosmic-os.png", alt: "Cosmic-OS logo" }],
-  },
-  {
-    year: "2017",
-    phase: "FIRST STAGE",
-    title: "Space Technology & Aeronautical Rocketry",
-    body: "Programmer on real flight hardware — sounding rockets, satellite systems, and complex nozzle systems. Writing code where a bug doesn't throw an exception; it ends a mission.",
-    location: "Surat",
-    logos: [{ src: "/media/logo-star.jpg", alt: "Space Technology & Aeronautical Rocketry logo" }],
-    image: { src: "/media/art-sounding-rocket.webp", alt: "Sounding rocket on a launch rail at dusk" },
-  },
-  {
-    year: "2018",
-    phase: "GUIDANCE LOCKED",
-    title: "BTech, Aerospace Engineering",
-    body: "International Institute of Aerospace Engineering and Management (IIAEM), part of Jain University, Bangalore. Everyone said pick one — the rockets or the code. I never did.",
-    location: "Bangalore",
-    image: { src: "/media/iiaem.jpeg", alt: "IIAEM campus, Jain University, Bangalore" },
-  },
-  {
-    year: "2020",
-    phase: "CREW COMMS",
-    title: "GDSC Jain University — Co-Lead",
-    body: "Co-Lead of the GDSC (Google Developers Student Community) chapter at Jain University for a year, and Study Jams Facilitator. First taste of the stage — teaching, speaking, and growing other engineers.",
-    location: "Bangalore",
-    logos: [{ src: "/media/logo-gdsc.png", alt: "Google Developers Student Community logo" }],
-  },
-  {
-    year: "2022",
-    phase: "KÁRMÁN LINE",
-    title: "Esper.io — Android Frameworks Intern → SDE-1",
-    body: "Joined as an Android Frameworks Intern and moved into a full-time SDE-1 role. Designing CI/CD Jenkins pipelines and multi-configuration jobs powering AOSP and custom Android development at scale.",
-    location: "Bangalore",
-    logos: [{ src: "/media/logo-esper.jpg", alt: "Esper.io logo" }],
-  },
-  {
-    year: "2023",
-    phase: "ORBIT",
-    title: "Borqs Technologies — Engineer → Senior Engineer",
-    body: "Build & Release Consultant at Qualcomm: chipcode integrations, release management, HLOS + non-HLOS integrations and QFIL generation across Netrani, QCM2290 and QCM4490 chipsets. Owned the entire pipeline infrastructure at Borqs. Promoted to Senior Engineer in 2024.",
-    location: "Bangalore",
-    logos: [
-      { src: "/media/logo-borqs.jpg", alt: "Borqs Technologies logo" },
-      { src: "/media/logo-qualcomm.jpg", alt: "Qualcomm logo" },
-    ],
-  },
-  {
-    year: "2024",
-    phase: "EVA",
-    title: "Global Shaper — Surat Hub",
-    body: "Member of the Global Shapers Community, a World Economic Forum initiative where young people build local solutions to global issues. Working with the Surat hub on projects for the city — community, climate and education — beyond the day job.",
-    location: "Surat",
-    logos: [{ src: "/media/logo-sgs.jpg", alt: "Surat Global Shapers logo" }],
-  },
-  {
-    year: "2025",
-    phase: "STATION KEEPING",
-    title: "Logitech — Senior Android Build & Release Engineer",
-    body: "Leading Android build integration and release management: complex AOSP codebases, robust CI/CD infrastructure, and the complete source lifecycle from code drop to customer release.",
-    location: "Remote",
-    logos: [{ src: "/media/logo-logitech.png", alt: "Logitech logo" }],
-  },
+export const nav = [
+  { label: "Expertise", href: "#expertise" },
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Speaking", href: "#speaking" },
+  { label: "Contact", href: "#contact" },
 ];
 
-export type Project = {
-  slug: string;
-  label: string;
-  name: string;
-  kind: string;
-  description: string;
-  image: string;
-  flagship?: boolean;
-  url?: string;
-  logo?: string;
-  about: string[];
-  highlights?: string[];
-  gallery?: { src: string; alt: string }[];
-  links?: { label: string; href: string }[];
-};
-
-// Details and URLs per project will keep growing — this list is meant to be added to.
-export const projects: Project[] = [
-  {
-    slug: "cosmic-os",
-    label: "FLAGSHIP PROJECT",
-    name: "Cosmic-OS",
-    kind: "Custom Android Operating System",
-    description:
-      "A space-themed custom Android OS founded at age 16 and maintained for 5+ years — full AOSP source management, device trees, OTA delivery, and a global user community.",
-    image: "/media/proj-cosmic-os.webp",
-    flagship: true,
-    logo: "/media/logo-cosmic-os.png",
-    about: [
-      "A space-themed custom Android operating system I founded at 16 and led for over five years. Built on pure CAF/AOSP sources with the goal of light-speed performance, deep customisation, strong stability and good battery life.",
-      "I ran the whole project: full AOSP source management, device trees, release engineering, OTA delivery and a team of developers and designers around the world.",
-    ],
-    highlights: [
-      "250+ repositories under the Cosmic-OS GitHub organisation",
-      "Dedicated device org (Cosmic-Devices) for official device support",
-      "Custom OTA app (CosmicOTA) for over-the-air updates",
-      "Shipped to a global community via XDA Forums and SourceForge",
-      "Led an international team of developers and a designer",
-    ],
-    gallery: [{ src: "/media/proj-cosmic-os.webp", alt: "Cosmic-OS artwork" }],
-    links: [
-      { label: "Website", href: "https://cosmic-os.github.io" },
-      { label: "GitHub", href: "https://github.com/Cosmic-OS" },
-      { label: "SourceForge", href: "https://sourceforge.net/projects/cosmic-os/" },
-    ],
-  },
-  {
-    slug: "vitimcloud",
-    label: "CONSULTING PLATFORM",
-    name: "vitimcloud.com",
-    kind: "Salesforce Consulting Partner",
-    description: "Web platform for Vitim Cloud Technologies, a Salesforce consulting partner — built end to end.",
-    image: "/media/proj-vitimcloud.webp",
-    url: "https://vitimcloud.com",
-    logo: "/media/logo-vitimcloud.svg",
-    about: [
-      "Vitim Cloud Technologies is a Salesforce consulting partner offering implementation and advisory services for businesses on the Salesforce platform.",
-      "I built their complete web presence end to end — architecture, design, infrastructure and delivery.",
-    ],
-    gallery: [{ src: "/media/og-vitimcloud.png", alt: "vitimcloud.com website preview" }],
-    links: [{ label: "Visit site", href: "https://vitimcloud.com" }],
-  },
-  {
-    slug: "dharmatex",
-    label: "BUSINESS APP",
-    name: "dharmatex.in",
-    kind: "B2B App + Admin Panel",
-    description: "Business app for a saree manufacturer in Surat — full admin panel plus the main B2B app, ready to publish on the App Store and Play Store.",
-    image: "/media/proj-dharmatex.webp",
-    url: "https://dharmatex.in",
-    logo: "/media/logo-dharmatex.png",
-    about: [
-      "DharmaTex is a saree manufacturer and wholesaler based in Surat, India's textile hub — in-house manufacturing with strict quality control, serving a network of over 20,000 retailers across India.",
-      "I built their complete business system: a full admin panel and the main B2B app, publishable on both the iOS App Store and Google Play Store.",
-    ],
-    highlights: [
-      "Main B2B app, publishable on iOS and Play Store",
-      "Full admin panel for managing the business",
-      "Serves 20,000+ saree retailers across India",
-      "Collections: Silk, Bandhani, Paithani, Cotton and Printed",
-    ],
-    gallery: [{ src: "/media/proj-dharmatex.webp", alt: "DharmaTex sarees" }],
-    links: [{ label: "Visit site", href: "https://dharmatex.in" }],
-  },
-  {
-    slug: "prochamps",
-    label: "TECH PLATFORM",
-    name: "ProChamps.tech",
-    kind: "AI Career Coach",
-    description: "AI career coach for India's top graduates — complete product engineering from concept to launch.",
-    image: "/media/proj-prochamps.webp",
-    url: "https://prochamps.tech",
-    logo: "/media/logo-prochamps.png",
-    about: [
-      "ProChamps is an AI-powered career coach built for India's top graduates — career insights, assessments, a resume builder and a learning center in one platform.",
-      "Complete product engineering from concept to launch: product design, AI integration, frontend, backend and deployment.",
-    ],
-    highlights: [
-      "AI-powered career insights and assessments",
-      "Resume builder and learning center",
-      "Built for India's top graduates",
-    ],
-    gallery: [{ src: "/media/og-prochamps.jpg", alt: "ProChamps platform preview" }],
-    links: [{ label: "Visit site", href: "https://prochamps.tech" }],
-  },
-  {
-    slug: "vetpro",
-    label: "CAREER PLATFORM",
-    name: "vetpronavigator.com",
-    kind: "Veteran Career Navigator",
-    description: "Career transition platform helping veterans move from military service into civilian careers — fullstack build.",
-    image: "/media/proj-vetpro.webp",
-    url: "https://vetpronavigator.com",
-    logo: "/media/logo-vetpro.svg",
-    about: [
-      "Vet Pro Navigator helps veterans navigate the transition from military service into civilian careers — guidance, pathways and professional development in one place.",
-      "A fullstack build: product architecture, frontend, backend and launch.",
-    ],
-    gallery: [{ src: "/media/og-vetpro.png", alt: "Vet Pro Navigator website preview" }],
-    links: [{ label: "Visit site", href: "https://vetpronavigator.com" }],
-  },
-  {
-    slug: "flight-software",
-    label: "SPACE MISSIONS",
-    name: "Mission Software",
-    kind: "Sounding Rockets · Satellites · Nozzle Systems",
-    description: "Mission programming for sounding rockets, satellite systems and complex nozzle systems at STAR.",
-    image: "/media/art-nozzle.webp",
-    logo: "/media/logo-star.jpg",
-    about: [
-      "Mission programming at Space Technology and Aeronautical Rocketry (STAR): software for sounding rockets, satellite systems and complex nozzle systems.",
-      "Code written for real flight hardware — where a bug doesn't throw an exception; it ends a mission.",
-    ],
-    gallery: [
-      { src: "/media/art-sounding-rocket.webp", alt: "Sounding rocket on a launch rail" },
-      { src: "/media/art-satellite.webp", alt: "Satellite in orbit" },
-      { src: "/media/art-nozzle.webp", alt: "Rocket nozzle system" },
-    ],
-  },
+export const employers = [
+  { name: "Logitech", logo: "/media/logo-logitech.png" },
+  { name: "Qualcomm", logo: "/media/logo-qualcomm.jpg" },
+  { name: "BORQS Technologies", logo: "/media/logo-borqs.jpg" },
+  { name: "Esper", logo: "/media/logo-esper.jpg" },
 ];
 
-export const capabilities = [
+export const pillars = [
   {
     num: "01",
-    title: "Fullstack Product Engineering",
-    body: "Complete websites and applications for businesses — architecture, design systems, frontend, backend, and launch. From a blank repo to a product your customers use.",
+    title: "AOSP",
+    lead: "Android platform builds, from source to shipped image.",
+    body: "Complex AOSP codebases, branch merges, code drop integration, chipset releases and OTA delivery.",
+    tools: ["AOSP Build System", "Repo", "Soong", "Make", "Gradle", "Qualcomm chipsets", "QFIL"],
   },
   {
     num: "02",
-    title: "CI/CD & Release Infrastructure",
-    body: "The pipelines that let teams ship daily. Jenkins, Gerrit, and AOSP-scale build systems — designed, automated, and kept running when it matters.",
+    title: "DevOps (CI/CD)",
+    lead: "Pipelines and infrastructure that teams can rely on daily.",
+    body: "Jenkins pipelines, containerised tooling and build infrastructure, tuned for speed and reliability.",
+    tools: ["Jenkins", "Docker", "GitHub Actions", "AWS Fargate", "AWS RDS", "AWS Secrets Manager", "Gerrit"],
   },
   {
     num: "03",
-    title: "OS & Embedded Development",
-    body: "Custom Android and AOSP work from framework to release: device bring-up support, source lifecycle management, and OS-level customization.",
-  },
-  {
-    num: "04",
-    title: "AI Development",
-    body: "AI features and automation integrated into real business workflows — practical, shipped, and maintained, not just demos.",
+    title: "AI",
+    lead: "AI built into the release workflow, not bolted on.",
+    body: "LLM features in production dashboards, plus AI agents and a custom Claude Code harness in daily engineering work.",
+    tools: ["LLM integration", "Claude Code", "AI agent harnesses", "Workflow automation", "Prompt engineering"],
   },
 ];
 
-export const pipeline = ["DISCOVER", "ARCHITECT", "BUILD", "SHIP", "OPERATE"];
-
-export const speaking = {
-  headline: "Experienced public speaker.",
-  body: "I've spoken at universities, schools and conferences — and I'm always open to new speaking opportunities.",
-  topics: ["AI Fundamentals", "Pipelines", "CI/CD", "Android / AOSP", "Motivational Seminars"],
+export const fullstack = {
+  title: "Zero-to-one product builds",
+  body: "Alongside platform work I take ideas from a blank repo to a launched product: internal dashboards with Okta SSO at work, and full-stack side projects outside it.",
+  tools: ["React", "Next.js", "Node.js", "TypeScript", "Python", "Supabase", "Appwrite", "Okta SSO", "REST APIs"],
 };
 
-export const stats = [
-  { label: "PROFESSIONAL EXPERIENCE", value: 4, suffix: " YEARS" }, // since Jul 2022
-  { label: "TOTAL EXPERIENCE", value: 10, suffix: "+ YEARS" }, // open source + professional, since 2016
-  { label: "TALKS GIVEN", value: 10, suffix: "+" },
+export const marquee = [
+  "AOSP",
+  "Jenkins",
+  "Docker",
+  "AWS Fargate",
+  "Release Management",
+  "LLMs",
+  "Claude Code",
+  "Gerrit",
+  "Next.js",
+  "Python",
+  "Build Optimisation",
+  "Okta",
+];
+
+export const impact = [
+  { value: 5, suffix: "", unit: "years", label: "of professional experience in build and release engineering" },
+  { value: 40, suffix: "%", unit: "", label: "faster builds through infrastructure improvements at BORQS" },
+  { value: 75, suffix: "%", unit: "", label: "lower build failure rate with automated validation checks" },
+  { value: 10, suffix: "+", unit: "", label: "talks at universities, schools and conferences" },
+];
+
+export type Job = {
+  company: string;
+  location: string;
+  logos: { src: string; alt: string }[];
+  roles: { title: string; dates: string }[];
+  note?: string;
+  bullets: string[];
+  tools: string[];
+};
+
+export const jobs: Job[] = [
+  {
+    company: "Logitech",
+    location: "Remote, India",
+    logos: [{ src: "/media/logo-logitech.png", alt: "Logitech logo" }],
+    roles: [{ title: "Android Build and Release Engineer", dates: "September 2025 - Present" }],
+    bullets: [
+      "Lead Android build integration and full release cycle management for complex AOSP codebases, from code drop to customer release.",
+      "Built production-grade internal dashboards with Okta integration and AI features, running on AWS Fargate, AWS RDS and AWS Secrets Manager.",
+      "Design and maintain Jenkins pipelines and CI/CD frameworks, using Docker and scripting to automate build, validation and release workflows.",
+      "Optimise AOSP build systems and infrastructure for efficiency with custom tools and scripts.",
+      "Apply AI LLMs and Logitech's custom internal Claude Code harness across build, pipeline and tooling work.",
+    ],
+    tools: ["AOSP", "Jenkins", "Docker", "AWS Fargate", "AWS RDS", "Okta", "LLMs", "Claude Code"],
+  },
+  {
+    company: "BORQS Technologies",
+    location: "Bengaluru, India",
+    logos: [
+      { src: "/media/logo-borqs.jpg", alt: "BORQS Technologies logo" },
+      { src: "/media/logo-qualcomm.jpg", alt: "Qualcomm logo" },
+    ],
+    roles: [
+      { title: "Senior Engineer (Grade E5)", dates: "May 2024 - September 2025" },
+      { title: "Engineer (Grade E4)", dates: "February 2023 - May 2024" },
+    ],
+    note: "Build and Release Engineer (Consultant) at Qualcomm",
+    bullets: [
+      "Led build and release engineering for Qualcomm Mobile SPs on the QCM2290, QCM4490, QCM6690 and Netrani chipsets.",
+      "Owned the entire Jenkins pipeline and build infrastructure at BORQS; promoted to Senior Engineer in 2024.",
+      "Optimised build times by 40% through infrastructure improvements.",
+      "Reduced the build failure rate by 75% with automated validation checks.",
+      "Delivered customer releases through the Qualcomm Aggregator Tool and pushed AU tags to CodeLinaro for public releases.",
+    ],
+    tools: ["Qualcomm chipsets", "HLOS / non-HLOS", "QFIL", "Jenkins", "CodeLinaro", "Release Management"],
+  },
+  {
+    company: "Esper",
+    location: "Bengaluru, India",
+    logos: [{ src: "/media/logo-esper.jpg", alt: "Esper logo" }],
+    roles: [
+      { title: "Software Development Engineer 1", dates: "July 2022 - January 2023" },
+      { title: "Android Framework Developer (Intern)", dates: "January 2022 - July 2022" },
+    ],
+    bullets: [
+      "Designed and implemented CI/CD Jenkins pipelines and multi-configuration jobs for AOSP and custom Android projects.",
+      "Built and managed multiple Git repositories with Repo, and integrated security patches and software updates.",
+      "Developed automation tools, took part in code reviews and troubleshot live systems to protect uptime.",
+    ],
+    tools: ["AOSP", "Jenkins", "Repo", "Git", "Automation"],
+  },
+];
+
+export const cosmic = {
+  name: "Cosmic-OS",
+  kind: "Custom AOSP ROM",
+  dates: "2016 - 2022",
+  logo: "/media/logo-cosmic-os.png",
+  url: "https://cosmic-os.github.io",
+  github: "https://github.com/Cosmic-OS",
+  body: "An open-source custom Android ROM I founded at 16 and led for over five years alongside school and university. It is where build systems, release engineering and CI/CD first became my thing.",
+  stats: [
+    { value: "5,000+", label: "users" },
+    { value: "250+", label: "repositories" },
+    { value: "20", label: "active contributors" },
+  ],
+  note: "Received the ERPNext Foundation Fellowship for this project.",
+  releases: ["4.0 Corona / Android 9", "5.0 Quasar / Android 10"],
+  // Centre phone: a clip of Galaxy, the ROM's own customisation settings.
+  clip: {
+    src: "/media/cosmic-galaxy.mp4",
+    poster: "/media/cosmic-galaxy-poster.webp",
+    label: "Screen recording of Galaxy, the Cosmic-OS customisation settings",
+    caption: "Galaxy, the built-in customisation hub",
+  },
+  phones: {
+    left: { src: "/media/cosmic-lockscreen.webp", alt: "Cosmic-OS lock screen with a text clock and space wallpaper" },
+    right: { src: "/media/cosmic-quasar.webp", alt: "Android version screen showing Cosmic-OS 5.0 Quasar on Android 10" },
+  },
+  gallery: [
+    { src: "/media/cosmic-mockup.webp", alt: "Two phones running Cosmic-OS home and lock screens", caption: "Home and lock screen", ratio: 1280 / 1120, fit: "cover" },
+    { src: "/media/cosmic-corona.webp", alt: "About phone screen showing Cosmic-OS 4.0 Corona official build", caption: "4.0 Corona", ratio: 759 / 1280, fit: "cover" },
+    { src: "/media/cosmic-about-light.webp", alt: "Android version screen with the Cosmic-OS logo on Android 10", caption: "Android 10", ratio: 720 / 1280, fit: "cover" },
+  ],
+  video: {
+    id: "3vKutzNnNhk",
+    title: "Cosmic-OS review by Game of Roms",
+    poster: "/media/cosmic-review.webp",
+  },
+};
+
+export const projects = [
+  {
+    name: "ProChamps",
+    kind: "AI career coach",
+    url: "https://prochamps.tech",
+    domain: "prochamps.tech",
+    image: "/media/shot-prochamps.webp",
+    body: "Career insights, assessments, a resume builder and a learning centre for graduates. Product design, AI integration, frontend, backend and deployment.",
+    tools: ["AI integration", "Full stack"],
+  },
+  {
+    name: "DharmaTex",
+    kind: "B2B app on Google Play",
+    url: "https://play.google.com/store/apps/details?id=com.dharmatex.b2b&hl=en_IN",
+    domain: "play.google.com",
+    image: "",
+    // Shown as a Play Store preview instead of a website screenshot.
+    store: {
+      icon: "/media/dharmatex-icon.webp",
+      meta: "Google Play / 500+ downloads",
+      screens: ["/media/dharmatex-app-1.webp", "/media/dharmatex-app-3.webp", "/media/dharmatex-app-4.webp"],
+    },
+    body: "A B2B app for iOS and Android plus a full admin panel for a Surat saree manufacturer serving 20,000+ retailers.",
+    tools: ["iOS and Android", "Admin panel"],
+  },
+  {
+    name: "Vet Pro Navigator",
+    kind: "Career transition platform",
+    url: "https://vetpronavigator.com",
+    domain: "vetpronavigator.com",
+    image: "/media/shot-vetpro.webp",
+    body: "A full-stack platform helping military veterans move into civilian careers, from architecture to launch.",
+    tools: ["Full stack", "Platform"],
+  },
+  {
+    name: "Vitim Cloud",
+    kind: "Consulting website",
+    url: "https://vitimcloud.com",
+    domain: "vitimcloud.com",
+    image: "/media/shot-vitimcloud.webp",
+    body: "The complete web platform for a Salesforce consulting partner: architecture, design, infrastructure and delivery.",
+    tools: ["Web platform", "Infrastructure"],
+  },
+];
+
+export const speaking = {
+  headline: "On stage",
+  body: "I have given 10+ talks at universities, schools and conferences, and I am always open to new invitations.",
+  topics: ["AI fundamentals", "CI/CD pipelines", "Android and AOSP", "Build and release engineering"],
+  // Order matters: Speaking.tsx lays these out as rows of 2, 3 and 3.
+  photos: [
+    { src: "/media/talk-ai.webp", alt: "Sagar Shah giving a talk on AI at a podium", caption: "Talk on AI fundamentals", pos: "50% 40%" },
+    { src: "/media/talk-aws-2.webp", alt: "Sagar Shah on a panel in front of an audience", caption: "Panel session, April 2026", pos: "50% 30%" },
+    { src: "/media/talk-aws-1.webp", alt: "Sagar Shah speaking on a panel with a microphone", caption: "AWS Student Community Day, MNNIT Allahabad", pos: "50% 30%" },
+    { src: "/media/talk-aws-award.webp", alt: "Sagar Shah receiving a speaker memento at AWS Student Community Day", caption: "Felicitation at AWS Student Community Day", pos: "40% 25%" },
+    { src: "/media/me-mic.webp", alt: "Sagar Shah speaking on stage with a microphone", caption: "", pos: "50% 18%" },
+    { src: "/media/talk-intro-ai-1.webp", alt: "Sagar Shah presenting an Introduction to Artificial Intelligence session", caption: "Introduction to Artificial Intelligence", pos: "40% 50%" },
+    { src: "/media/talk-intro-ai-2.webp", alt: "Sagar Shah explaining decision trees on a screen", caption: "Explaining decision trees", pos: "55% 50%" },
+    { src: "/media/talk-intro-ai-3.webp", alt: "Sagar Shah being thanked after an AI session", caption: "After the session", pos: "70% 50%" },
+  ],
+};
+
+export const education = [
+  {
+    degree: "Executive MBA, Technology",
+    school: "School of Management and Entrepreneurship, IIT Jodhpur",
+    dates: "2026 - 2028",
+    status: "In progress",
+  },
+  {
+    degree: "B.Tech, Aerospace Engineering",
+    school: "International Institute of Aerospace Engineering and Management, Jain University, Bengaluru",
+    dates: "2018 - 2022",
+    status: "Final year project: Thrust Vector Controlled Static Test Stand",
+  },
+];
+
+export const community = [
+  {
+    title: "Global Shaper, Surat Hub",
+    org: "Global Shapers Community, a World Economic Forum initiative",
+    dates: "2024 - Present",
+    logo: "/media/logo-sgs.jpg",
+  },
+  {
+    title: "Co-Lead and Study Jams Facilitator",
+    org: "Google Developer Student Club, Jain University",
+    dates: "2020 - 2021",
+    logo: "/media/logo-gdsc.png",
+  },
+];
+
+export const recognition = [
+  "ERPNext Foundation Fellowship",
+  "Featured as Young CEO by Think Young Foundation",
 ];

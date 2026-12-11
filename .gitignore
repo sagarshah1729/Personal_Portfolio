@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw screen recording (77 MB); the trimmed clip lives in public/media
+media-src/cosmic/galaxy-recording.mp4

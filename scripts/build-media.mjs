@@ -1,47 +1,48 @@
+// Optimises the real photos in media-src/ into public/media/*.webp.
+// Usage: node scripts/build-media.mjs
 import sharp from "sharp";
-import { mkdirSync, copyFileSync, readdirSync } from "fs";
-import path from "path";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const SRC = "/mnt/sagar/Portfolio/assets";
-const OUT = path.join(import.meta.dirname, "..", "public", "media");
-mkdirSync(OUT, { recursive: true });
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const SRC = path.join(root, "media-src");
+const OUT = path.join(root, "public", "media");
 
-// [source, output base name, width, quality]
+// [source file, output base name, max width, quality]
 const images = [
-  ["images/i01-cosmic-os.png", "proj-cosmic-os", 900, 82],
-  ["images/i02-vitimcloud.png", "proj-vitimcloud", 900, 82],
-  ["images/i03-dharmatex.png", "proj-dharmatex", 900, 82],
-  ["images/i04-prochamps.png", "proj-prochamps", 900, 82],
-  ["images/i05-vetpro.png", "proj-vetpro", 900, 82],
-  ["images/i08-sounding-rocket.png", "art-sounding-rocket", 1600, 80],
-  ["images/i09-satellite.png", "art-satellite", 1600, 80],
-  ["images/i10-nozzle-blueprint.png", "art-nozzle", 1600, 80],
-  ["images/i11-kapton-foil.png", "tex-kapton", 1024, 78],
-  ["images/p1-portrait-placeholder.png", "photo-portrait", 900, 84],
-  ["images/p2-speaker-placeholder.png", "photo-speaking", 1600, 82],
-  ["images/p3-working-placeholder.png", "photo-working", 1600, 82],
-  ["keyframes/k1-launchpad.png", "poster-launchpad", 1920, 78],
-  ["keyframes/k2-nebula.png", "poster-nebula", 1920, 75],
-  ["keyframes/k3-orbital-earth.png", "poster-orbital", 1920, 75],
-  ["keyframes/k4-aurora.png", "poster-aurora", 1920, 75],
-  ["keyframes/k5-docking.png", "poster-docking", 1920, 75],
+  ["portrait.webp", "me-portrait", 1100, 82],
+  ["talk-ai.jpg", "talk-ai", 1600, 80],
+  ["talk-aws-1.jpg", "talk-aws-1", 1280, 80],
+  ["talk-aws-2.jpg", "talk-aws-2", 800, 80],
+  ["mic.png", "me-mic", 807, 84],
+  ["sgs-team.jpg", "sgs-team", 1280, 78],
+  ["talk-aws-award.jpg", "talk-aws-award", 1280, 80],
+  ["talk-intro-ai-1.jpg", "talk-intro-ai-1", 1280, 80],
+  ["talk-intro-ai-2.jpg", "talk-intro-ai-2", 1280, 80],
+  ["talk-intro-ai-3.jpg", "talk-intro-ai-3", 1280, 80],
+  ["cosmic/review.jpg", "cosmic-review", 1280, 80],
+  ["cosmic/quasar.jpg", "cosmic-quasar", 590, 84],
+  ["cosmic/about-light.jpg", "cosmic-about-light", 720, 84],
+  ["cosmic/mockup.jpg", "cosmic-mockup", 1280, 82],
+  ["cosmic/corona.jpg", "cosmic-corona", 759, 84],
+  ["cosmic/lockscreen.jpg", "cosmic-lockscreen", 590, 84],
+  ["dharmatex/icon.png", "dharmatex-icon", 192, 90],
+  ["dharmatex/app-1.png", "dharmatex-app-1", 540, 82],
+  ["dharmatex/app-2.png", "dharmatex-app-2", 540, 82],
+  ["dharmatex/app-3.png", "dharmatex-app-3", 540, 82],
+  ["dharmatex/app-4.png", "dharmatex-app-4", 540, 82],
+  ["dharmatex/app-5.png", "dharmatex-app-5", 540, 82],
 ];
 
 for (const [src, name, width, quality] of images) {
-  const out = path.join(OUT, `${name}.webp`);
-  await sharp(path.join(SRC, src)).resize({ width }).webp({ quality }).toFile(out);
-  console.log("img ", name);
+  const info = await sharp(path.join(SRC, src))
+    .rotate()
+    .resize({ width, withoutEnlargement: true })
+    .webp({ quality })
+    .toFile(path.join(OUT, `${name}.webp`));
+  console.log(name, `${info.width}x${info.height}`, `${Math.round(info.size / 1024)}KB`);
 }
 
-// OG image: exact 1200x630 jpg
-await sharp(path.join(SRC, "images/i12-og-share.png"))
-  .resize(1200, 630, { fit: "cover" })
-  .jpeg({ quality: 85 })
-  .toFile(path.join(OUT, "og.jpg"));
-console.log("img  og");
-
-for (const f of readdirSync(path.join(SRC, "videos"))) {
-  copyFileSync(path.join(SRC, "videos", f), path.join(OUT, f));
-  console.log("vid ", f);
-}
-console.log("done");
+// The Cosmic-OS clip (public/media/cosmic-galaxy.mp4) is cut from media-src/cosmic/galaxy-recording.mp4 with ffmpeg:
+//   ffmpeg -t 64 -i galaxy-recording.mp4 -an -vf "setpts=PTS/2.5,fps=30,scale=480:-2" -c:v libx264 -crf 29 \
+//     -preset slow -pix_fmt yuv420p -movflags +faststart cosmic-galaxy.mp4

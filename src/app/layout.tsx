@@ -1,36 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-
-const plexMono = IBM_Plex_Mono({
-  weight: ["400", "500"],
-  subsets: ["latin"],
-  variable: "--font-plex-mono",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sagarwho.in"),
-  title: "Sagar Shah — Aerospace Engineer & Software Architect | OS, CI/CD, AI",
+  title: "Sagar Shah | Android Build and Release Engineer | AOSP, DevOps (CI/CD), AI",
   description:
-    "Aerospace engineer building operating systems, CI/CD infrastructure, fullstack products and AI for businesses. Founder of Cosmic-OS, Senior Android Build & Release Engineer at Logitech, 10+ tech talks.",
+    "Android Build and Release Engineer at Logitech. AOSP build systems, CI/CD infrastructure and AI tooling, from code drop to customer release. Full-stack side projects and 10+ tech talks.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Sagar Shah — Aerospace Engineer & Software Architect",
-    description:
-      "Release pipelines, OS development, CI/CD infrastructure, fullstack & AI for businesses.",
+    title: "Sagar Shah | Android Build and Release Engineer",
+    description: "AOSP build systems, CI/CD infrastructure and AI tooling, from code drop to customer release.",
     url: "/",
     siteName: "Sagar Shah",
     locale: "en_US",
-    images: [{ url: "/media/og.jpg", width: 1200, height: 630, alt: "Sagar Shah — Aerospace Engineer & Software Architect" }],
+    images: [{ url: "/media/og.jpg", width: 1200, height: 630, alt: "Sagar Shah, Android Build and Release Engineer: AOSP, DevOps (CI/CD), AI" }],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sagar Shah — Aerospace Engineer & Software Architect",
-    description: "Release pipelines, OS development, CI/CD infrastructure, fullstack & AI for businesses.",
+    title: "Sagar Shah | Android Build and Release Engineer",
+    description: "AOSP build systems, CI/CD infrastructure and AI tooling, from code drop to customer release.",
     images: ["/media/og.jpg"],
   },
   robots: {
@@ -54,7 +45,7 @@ const personJsonLd = {
   "@type": "Person",
   name: "Sagar Shah",
   url: "https://sagarwho.in",
-  jobTitle: "Senior Android Build and Release Engineer",
+  jobTitle: "Android Build and Release Engineer",
   worksFor: { "@type": "Organization", name: "Logitech" },
   address: { "@type": "PostalAddress", addressLocality: "Surat", addressCountry: "IN" },
   email: "mailto:sagarshah2326@gmail.com",
@@ -65,13 +56,12 @@ const personJsonLd = {
     "https://t.me/sagarshah1729",
   ],
   knowsAbout: [
-    "Aerospace Engineering",
     "Android Open Source Project (AOSP)",
     "CI/CD",
     "Build and Release Engineering",
-    "Fullstack Development",
+    "DevOps",
     "Artificial Intelligence",
-    "Operating System Development",
+    "Full-stack Development",
   ],
   alumniOf: {
     "@type": "CollegeOrUniversity",
@@ -81,7 +71,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={plexMono.variable}>
+    <html lang="en">
       {/* suppressHydrationWarning: browser extensions (ColorZilla etc.) inject
           attributes into <body> before React hydrates — harmless, not ours */}
       <body className="antialiased" suppressHydrationWarning>
